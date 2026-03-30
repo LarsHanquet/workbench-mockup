@@ -1,0 +1,123 @@
+.App {
+    font-family: sans-serif;
+    text-align: center;
+  }
+ 
+/* Footer: management strip and navigation cards */
+.rightpane-footer {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border, #252a3d);
+  min-height: 0;
+}
+
+.management-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border, #252a3d);
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.management-strip > span {
+  font-family: monospace;
+  font-size: 9px;
+  color: var(--muted, black);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.management-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--surface, white);
+  border: 1px solid var(--borderLight, #2e3555);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.management-btn:hover {
+  background: rgba(0,0,0,0.03);
+  border-color: var(--btn-color, #4f8ef7);
+}
+
+.management-label {
+  white-space: nowrap;
+}
+
+.navcards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.navcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.navcard-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: var(--card-bg, whitesmoke);
+  border: 1px solid var(--border, #252a3d);
+  border-top: 2px solid var(--card-color, #9b6df7);
+  border-radius: 0 0 7px 7px;
+  cursor: pointer;
+  transition: all .2s;
+  gap: 4px;
+  font-family: monospace;
+}
+
+.navcard-button:hover {
+  background: rgba(0,0,0,0.02);
+  border-color: var(--card-color, #9b6df7);
+}
+
+.navcard-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.navcard-count {
+  font-family: monospace;
+  font-size: 10px;
+  background: var(--surface, white);
+  border: 1px solid var(--border, #252a3d);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.navcard-label {
+  font-family: monospace;
+  font-size: 11px;
+  transition: color .2s;
+}
+
+.navcards-noitems {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim, #000);
+  font-family: monospace;
+  font-size: 12px;
+  flex-direction: column;
+  gap: 8px;
+}
+  
