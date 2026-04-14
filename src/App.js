@@ -1,4 +1,10 @@
+// Ce bloc de code a été généré avec l'aide de GitHub. (2022). Microsoft 
+// Copilot. Il a cependant été édité manuellement par la suite pour une 
+// meilleure représentation de la situation nécessaire aux besoins de l'entreprise. 
+// Toute ressemblance avec du code existant est purement fortuite.
+
 import { useState } from "react";
+
 
 const C = {
   bg: "white",
@@ -98,7 +104,6 @@ const COMPONENTS = {
   },
 };
 
-// ── Icon (Material Symbols via ligatures) ──────────────────────
 function Icon({ name, size = 18, color = C.muted }) {
   return (
     <span style={{
@@ -113,7 +118,6 @@ function Icon({ name, size = 18, color = C.muted }) {
   );
 }
 
-// ── Breadcrumb + Header Actions ────────────────────────────────
 function InnerHeader({ comp }) {
   const [editHovered, setEditHovered] = useState(false);
   const [trHovered, setTrHovered] = useState(false);
@@ -195,7 +199,6 @@ function InnerHeader({ comp }) {
   );
 }
 
-// ── Navigation Bar (categorized) ───────────────────────────────
 function NavigationBar({ cards }) {
   const [hovered, setHovered] = useState(null);
 
@@ -276,8 +279,7 @@ function NavigationBar({ cards }) {
           <div style={{
             display: "flex",
             gap: 8,
-            flexWrap: "nowrap",
-            overflowX: "auto",
+            flexWrap: "wrap",
             paddingBottom: 8,
           }}>
             {navigationCards.map(renderCardItem)}
@@ -305,8 +307,7 @@ function NavigationBar({ cards }) {
           <div style={{
             display: "flex",
             gap: 8,
-            flexWrap: "nowrap",
-            overflowX: "auto",
+            flexWrap: "wrap",
             paddingBottom: 8,
           }}>
             {actionCards.map(renderCardItem)}
@@ -317,96 +318,6 @@ function NavigationBar({ cards }) {
   );
 }
 
-// ── Nav Cards grid ─────────────────────────────────────────────
-function NavCards({ cards }) {
-  const [hovered, setHovered] = useState(null);
-
-  if (!cards.length) {
-    return (
-      <div style={{
-        flex: 1,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: C.dim,
-        fontFamily: "monospace",
-        fontSize: 12,
-        flexDirection: "column",
-        gap: 8,
-      }}>
-        <Icon name="do_not_disturb_on" size={28} color={C.dim} />
-        <span>No navigation items</span>
-      </div>
-    );
-  }
-
-  return (
-    <div style={{
-      flex: 1,
-      padding: "14px 16px",
-      display: "flex",
-      flexDirection: "column",
-      gap: 8,
-    }}>
-      <span style={{
-        fontFamily: "monospace",
-        fontSize: 9,
-        color: C.muted,
-        textTransform: "uppercase",
-        letterSpacing: 1,
-        marginBottom: 2,
-      }}>Navigate to</span>
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-        gap: 8,
-      }}>
-        {cards.map(({ icon, label, count, color }) => (
-          <button
-            key={label}
-            onMouseEnter={() => setHovered(label)}
-            onMouseLeave={() => setHovered(null)}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              padding: "10px 12px",
-              background: hovered === label ? color + "14" : C.card,
-              border: `1px solid ${hovered === label ? color + "55" : C.border}`,
-              borderTop: `2px solid ${hovered === label ? color : C.border}`,
-              borderRadius: "0 0 7px 7px",
-              cursor: "pointer",
-              transition: "all .2s",
-              gap: 4,
-            }}>
-            <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
-              <Icon name={icon} size={18} color={hovered === label ? color : C.muted} />
-              <span style={{
-                fontFamily: "monospace",
-                fontSize: 10,
-                color: hovered === label ? color : C.dim,
-                background: hovered === label ? color + "18" : C.surface,
-                border: `1px solid ${hovered === label ? color + "40" : C.border}`,
-                borderRadius: 3,
-                padding: "1px 5px",
-                transition: "all .2s",
-              }}>{count}</span>
-            </div>
-            <span style={{
-              fontFamily: "monospace",
-              fontSize: 11,
-              color: hovered === label ? C.text : C.muted,
-              fontWeight: hovered === label ? 600 : 400,
-              transition: "color .2s",
-            }}>{label}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── Empty state for main content ───────────────────────────────
 function MainContentPlaceholder({ comp }) {
   return (
       <div style={{
@@ -415,7 +326,7 @@ function MainContentPlaceholder({ comp }) {
       alignItems: "center",
       justifyContent: "center",
       flexDirection: "column",
-      overflow: "auto",
+      overflowY: "hidden",
       gap: 20,
       opacity: 0.9,
     }}>
@@ -423,11 +334,13 @@ function MainContentPlaceholder({ comp }) {
       <span style={{ fontFamily: "monospace", fontSize: 12, color: C.muted }}>
         {comp.label} content
       </span>
+      {[1,2,3,4].map(i => (
+                <div key={i} style={{ height: 36, background: C.card, borderRadius: 4, opacity: 0.85, width: "95%" }} />
+              ))}
     </div>
   );
 }
 
-// ── Right Pane Panel ───────────────────────────────────────────
 function RightPane({ comp }) {
   const footerFlex = "0 0 29.8%";
   const mainFlex = "1 1 63%";
@@ -452,7 +365,7 @@ function RightPane({ comp }) {
       <NavigationBar cards={comp.navCards} />
 
       {/* Scrollable middle area - header and footer remain fixed */}
-      <div style={{ flex: mainFlex, overflow: "auto", minHeight: 0 }}>
+      <div style={{ flex: mainFlex, overflowY: "hidden", minHeight: 0 }}>
         <MainContentPlaceholder comp={comp} />
       </div>
 
@@ -460,7 +373,6 @@ function RightPane({ comp }) {
   );
 }
 
-// ── Component Switcher ─────────────────────────────────────────
 function Switcher({ active, onChange }) {
   return (
     <div style={{
@@ -496,7 +408,6 @@ function Switcher({ active, onChange }) {
   );
 }
 
-// ── Legend ─────────────────────────────────────────────────────
 function Legend() {
   const items = [
     { icon: "edit", color: C.primary, label: "Edit — icône breadcrumb" },
@@ -525,68 +436,6 @@ function Legend() {
   );
 }
 
-// ── Summary matrix ─────────────────────────────────────────────
-function Matrix() {
-  const cols = Object.values(COMPONENTS);
-  const rows = [
-    { key: "hasEdit", label: "✏️ Edit", accessor: c => c.hasEdit },
-    { key: "hasTranslations", label: "🌐 Translations", accessor: c => c.hasTranslations },
-    { key: "navCards", label: "🗂️ Nav Cards", accessor: c => `${c.navCards.length}` },
-  ];
-
-  return (
-    <div style={{
-      marginTop: 16,
-      background: C.card,
-      border: `1px solid ${C.border}`,
-      borderRadius: 8,
-      overflow: "hidden",
-    }}>
-      <div style={{ padding: "8px 14px", borderBottom: `1px solid ${C.border}`, color: C.muted, fontFamily: "monospace", fontSize: 10, textTransform: "uppercase", letterSpacing: 1 }}>
-        Matrice des actions par composant
-      </div>
-      <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead>
-            <tr>
-              <th style={{ padding: "8px 14px", textAlign: "left", fontFamily: "monospace", fontSize: 10, color: C.muted, borderBottom: `1px solid ${C.border}`, fontWeight: 400 }}>Action</th>
-              {cols.map(c => (
-                <th key={c.id} style={{ padding: "8px 12px", textAlign: "center", fontFamily: "monospace", fontSize: 11, color: c.color, borderBottom: `1px solid ${C.border}`, fontWeight: 600 }}>
-                  {c.emoji} {c.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, ri) => (
-              <tr key={row.key} style={{ background: ri % 2 === 0 ? "transparent" : C.surface + "88" }}>
-                <td style={{ padding: "8px 14px", fontFamily: "monospace", fontSize: 11, color: C.muted, borderBottom: `1px solid ${C.border}22`, whiteSpace: "nowrap" }}>{row.label}</td>
-                {cols.map(c => {
-                  const val = row.accessor(c);
-                  const isNum = typeof val === "string";
-                  const isTrue = val === true;
-                  const isFalse = val === false;
-                  return (
-                    <td key={c.id} style={{ padding: "8px 12px", textAlign: "center", borderBottom: `1px solid ${C.border}22` }}>
-                      {isNum
-                        ? <span style={{ fontFamily: "monospace", fontSize: 12, color: val === "0" ? C.dim : c.color, fontWeight: val !== "0" ? 700 : 400 }}>{val === "0" ? "—" : val}</span>
-                        : isTrue
-                          ? <Icon name="check_circle" size={16} color={c.color} />
-                          : <Icon name="remove" size={16} color={C.dim} />
-                      }
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-// ── ROOT ───────────────────────────────────────────────────────
 export default function App() {
   const [active, setActive] = useState("package");
   const comp = COMPONENTS[active];
@@ -604,7 +453,7 @@ export default function App() {
       <Switcher active={active} onChange={setActive} />
 
       {/* Preview area */}
-      <div style={{ display: "flex", gap: 24, alignItems: "flex-start", flexGrow: 2, overflowY: "auto" }}>
+      <div style={{ display: "flex", gap: 24, alignItems: "flex-start", flexGrow: 2, overflowY: "visible" }}>
         {/* Simulated main 2-pane */}
         <div style={{
           width: "100%",
@@ -632,9 +481,7 @@ export default function App() {
             </div>
             <div style={{ flex: 1, padding: 14, overflowY: "auto" }}>
               <RightPane comp={comp} />
-              {[1,2,3].map(i => (
-                <div key={i} style={{ height: 36, background: C.card, borderRadius: 4, marginBottom: 8, opacity: 0.85 }} />
-              ))}
+              
             </div>
           </div>
         </div>
